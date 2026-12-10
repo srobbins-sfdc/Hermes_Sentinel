@@ -1,0 +1,27 @@
+# Secrets and environment files
+.env
+.env.*
+!.env.example
+secrets/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Runtime state and household data
+data/
+state/
+backups/
+logs/
+*.db
+*.sqlite*
+*.log
+
+# Local/editor/build artifacts
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+dist/
+build/
