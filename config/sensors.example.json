@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "sensors": [
+    {
+      "label": "<local-pseudonymous-label>",
+      "source_type": "contact",
+      "event_source_alias": "<locally-configured-alias>",
+      "broker_route": "<private-route-configured-locally>",
+      "enabled": false
+    }
+  ],
+  "notes": [
+    "Example only; replace placeholders in a private local copy.",
+    "Do not put serial numbers, vendor account IDs, entity IDs, public URLs, IP addresses, or household labels in this repository.",
+    "An alias is a local routing label, not a hardware identifier or proof of pairing."
+  ]
+}
