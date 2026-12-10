@@ -1,0 +1,44 @@
+# Illustrative reference only. Not a deployable household configuration.
+# Replace placeholders locally after reviewing security requirements.
+services:
+  message-broker:
+    image: eclipse-mosquitto:<reviewed-version>
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - ./private/mqtt-config:/mosquitto/config:ro
+      - ./private/mqtt-state:/mosquitto/data
+    networks: [private-events]
+
+  home-automation:
+    image: <reviewed-home-automation-image>
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - ./private/automation-config:/config
+    networks: [private-events]
+
+  event-bridge:
+    image: <reviewed-bridge-image>
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    depends_on: [message-broker]
+    volumes:
+      - ./private/bridge-config:/run/config:ro
+      - ./private/bridge-state:/state
+    networks: [private-events]
+
+  # Optional and separate from sensor ingestion/control:
+  # secure-ingress:
+  #   image: <reviewed-ingress-image>
+  #   networks: [private-events]
+
+networks:
+  private-events:
+    internal: true
