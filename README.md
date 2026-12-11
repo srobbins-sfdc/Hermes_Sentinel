@@ -53,11 +53,9 @@ The examples are not deployable as-is. Review them against the installed softwar
 
 ## Security and privacy boundaries
 
-- Do not commit runtime configuration, backups, logs, event payloads, screenshots, credentials, tokens, PINs, QR/DSK material, exact device identifiers, or household-specific details.
 - Keep ingress limited to the event-receiver function. Keep the broker, automation UI/API, and management surfaces private.
 - Treat chat control as a separate privileged boundary from event ingestion; require native identity validation and deterministic authorization.
 - Fail closed when required authorization, monitoring readiness, or sensor coverage cannot be established.
-- Public documentation is not a deployment guide and does not certify operational readiness, monitoring coverage, or alarm behavior.
 
 See [SECURITY.md](SECURITY.md) for reporting guidance and [`.gitignore`](.gitignore) for repository exclusions.
 
