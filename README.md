@@ -12,7 +12,7 @@ The home installation uses the following functional components. Exact hostnames,
 - **Secure ingress/tunnel** — provides a narrowly scoped path for event delivery; management and control interfaces remain private.
 - **Z-Wave JS UI** — local radio-device integration for contact sensors, keypad, and alarm output devices.
 - **Wyze contact sensors** — sensor source in the event path; no identifiers or pairings are published.
-- **Ring Alarm Keypad (2nd Generation)** and **Zooz ZSE50** — hardware product names only; no device IDs, locators, security keys, or enrollment data are included.
+- **Ring Alarm Keypad (2nd Generation)** and **Zooz ZSE50**
 - **Discord control gateway** — isolated, policy-checked interface for explicitly authorized alarm operations; separate from sensor ingestion.
 - **Optional camera-event observer** — advisory event collection and gated evaluation, separate from the door-contact alarm path.
 - **Container runtime and persistent storage** — isolates services and stores application state; sensitive state remains outside this public repository.
